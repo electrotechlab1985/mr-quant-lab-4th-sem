@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electronic Circuits Lab — Diploma ECE Virtual Lab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .exp-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+    .exp-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+    }
+    .exp-row:hover { border-color: var(--accent); background: #f4faf5; }
+    .exp-meta { flex: 1 1 320px; }
+    .exp-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-strong);
+      margin-right: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">ECE Lab <span class="brand-tag">SBTET AP</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Subjects</a>
+        <a href="index.html" aria-current="page"><strong>Electronic Circuits</strong></a>
+        <a href="../microcontroller-interfacing-lab/index.html">8051 MCU</a>
+        <a href="../iot-sensors-lab/index.html">IoT &amp; Sensors</a>
+        <a href="../verilog-hdl-lab/index.html">Verilog HDL</a>
+        <a href="../tests.html">Self-Test</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb"><a href="../index.html">Subjects</a> / Electronic Circuits Lab</div>
+    <h1>Electronic Circuits Lab</h1>
+    <p>Complete 16-experiment syllabus covering wave shaping, IC 741 operational amplifiers, IC 555 timer circuits, and PSpice transient simulation. Each experiment follows the 5-step lab flow: Aim &amp; Apparatus, Component Visualisation, Wiring Tutorial, Full Procedure &amp; Printable Record, and Live CRO / Probe Simulation.</p>
+
+    <section class="card">
+      <div class="card-header"><h2>I. Wave shaping circuits</h2><span class="mono">Experiments 1–2</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 01</span>Construct different positive and negative clipper circuits and obtain output waveforms with sinusoidal input.</div>
+          <a class="btn btn-sm btn-primary" href="exp-01.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 02</span>Realize a clamper circuit and observe the input and output waveforms on CRO.</div>
+          <a class="btn btn-sm btn-primary" href="exp-02.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>II. Operational amplifier circuits (IC 741)</h2><span class="mono">Experiments 3–10</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 03</span>Implement and test 741 op-amp as (a) inverting amplifier, (b) non-inverting amplifier, (c) voltage follower (buffer). Observe waveforms.</div>
+          <a class="btn btn-sm btn-primary" href="exp-03.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 04</span>Implement and test 741 operation amplifier as (a) summer, (b) differentiator, (c) integrator.</div>
+          <a class="btn btn-sm btn-primary" href="exp-04.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 05</span>Implement monostable using op-amp and observe output waveform on CRO.</div>
+          <a class="btn btn-sm btn-primary" href="exp-05.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 06</span>Implement astable multivibrator using op-amp and observe output waveform on CRO.</div>
+          <a class="btn btn-sm btn-primary" href="exp-06.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 07</span>Construct multi tone bell using IC 741 op-amp and observe the changes in the tone and the output of the bell.</div>
+          <a class="btn btn-sm btn-primary" href="exp-07.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 08</span>Implement Schmitt trigger using op-amp and observe output waveform on CRO.</div>
+          <a class="btn btn-sm btn-primary" href="exp-08.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 09</span>Implement RC-phase shift oscillator circuit using op-amp and observe output waveform on CRO.</div>
+          <a class="btn btn-sm btn-primary" href="exp-09.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 10</span>Implement Wien bridge oscillator circuit using op-amp and observe output waveform on CRO.</div>
+          <a class="btn btn-sm btn-primary" href="exp-10.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>III. 555 timer</h2><span class="mono">Experiments 11–12</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 11</span>Construct astable multivibrator using 555 IC and observe output waveform on CRO.</div>
+          <a class="btn btn-sm btn-primary" href="exp-11.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 12</span>Construct LED sequencer using IC 555 and observe output waveform on CRO. Observe the sequence of running LEDs (use 8 LEDs).</div>
+          <a class="btn btn-sm btn-primary" href="exp-12.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>IV. PSpice or equivalent software simulation</h2><span class="mono">Experiments 13–16</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 13</span>Simulate double-sided clipper using diodes.</div>
+          <a class="btn btn-sm btn-primary" href="exp-13.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 14</span>Simulate (a) summer, (b) differentiator, (c) integrator and (d) scale changer using op-amp.</div>
+          <a class="btn btn-sm btn-primary" href="exp-14.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 15</span>Simulate monostable multivibrator using op-amp.</div>
+          <a class="btn btn-sm btn-primary" href="exp-15.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 16</span>Simulate astable multivibrator using 555 IC.</div>
+          <a class="btn btn-sm btn-primary" href="exp-16.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Electronic Circuits Lab — Diploma ECE (SBTET Andhra Pradesh). Works offline with zero external dependencies.
+  </footer>
+</body>
+</html>

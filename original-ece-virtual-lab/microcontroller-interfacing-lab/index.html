@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microcontroller and Interfacing Lab — Diploma ECE Virtual Lab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .exp-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+    .exp-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+    }
+    .exp-row:hover { border-color: var(--accent); background: #f4faf5; }
+    .exp-meta { flex: 1 1 320px; }
+    .exp-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-strong);
+      margin-right: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">ECE Lab <span class="brand-tag">SBTET AP</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Subjects</a>
+        <a href="../electronic-circuits-lab/index.html">Electronic Circuits</a>
+        <a href="index.html" aria-current="page"><strong>8051 MCU</strong></a>
+        <a href="../iot-sensors-lab/index.html">IoT &amp; Sensors</a>
+        <a href="../verilog-hdl-lab/index.html">Verilog HDL</a>
+        <a href="../tests.html">Self-Test</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb"><a href="../index.html">Subjects</a> / Microcontroller and Interfacing Lab</div>
+    <h1>Microcontroller and Interfacing Lab</h1>
+    <p>Complete 16-experiment SBTET Andhra Pradesh Diploma ECE syllabus covering 8051 kit &amp; Keil µVision familiarization, 8051 Assembly Language Programming (ALP), Embedded C hardware interfacing (LED, switch, 7-segment display, DC motor), Proteus firmware simulation, and AT89C51 Flash .HEX burning. Every experiment follows the 5-step lab flow with a real in-browser 8051 CPU/RAM simulator and interactive interfacing benches.</p>
+
+    <section class="card">
+      <div class="card-header"><h2>I. Familiarization with Microcontroller Kit &amp; Simulators</h2><span class="mono">Experiments 1–2</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 01</span>Familiarize with 8051 Microcontroller Kit</div>
+          <a class="btn btn-sm btn-primary" href="exp-01.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 02</span>Familiarize with 8051 simulator KEIL (or equivalent software)</div>
+          <a class="btn btn-sm btn-primary" href="exp-02.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>II. Basic programming using Microcontroller kit/Keil</h2><span class="mono">Experiments 3–9</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 03</span>Write an ALP to perform Block move - 10bytes of data from 0X30-0X39 to 0X40-0X49</div>
+          <a class="btn btn-sm btn-primary" href="exp-03.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 04</span>Write an ALP to perform Block exchange – 10bytes of data between 0X30-0X39 to 0X40-0X49</div>
+          <a class="btn btn-sm btn-primary" href="exp-04.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 05</span>Write an ALP to perform: Addition,subtraction,division and multiplication of two8-bit numbers</div>
+          <a class="btn btn-sm btn-primary" href="exp-05.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 06</span>Write an ALP to perform addition of two16-bit numbers</div>
+          <a class="btn btn-sm btn-primary" href="exp-06.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 07</span>Write an ALP to perform subtraction of two16-bit numbers</div>
+          <a class="btn btn-sm btn-primary" href="exp-07.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 08</span>Write an ALP to the find Smallest/Largest number in 10bytes of data stored from 0X30 to 0X39 and store the result in the next location i.e., 0X3A</div>
+          <a class="btn btn-sm btn-primary" href="exp-08.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 09</span>Write an ALP to find the 2's complement of given 8-bit number</div>
+          <a class="btn btn-sm btn-primary" href="exp-09.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>III. To practice Interfacing Techniques using Embedded C</h2><span class="mono">Experiments 10–13</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 10</span>Write a program to make an LED connected to port pin P1.5, light up for specific time on pressing a switch connected to port pin P2.3</div>
+          <a class="btn btn-sm btn-primary" href="exp-10.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 11</span>Write a Program to make an LED connected to pinP1.7 to blink at a specific rate</div>
+          <a class="btn btn-sm btn-primary" href="exp-11.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 12</span>Interface a 7segment LED display with 8051 microcontroller and write a program to display a given decimal digit</div>
+          <a class="btn btn-sm btn-primary" href="exp-12.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 13</span>Interface a small DC motor with 8051 and write a program to rotate the motor in clockwise/anti clockwise direction</div>
+          <a class="btn btn-sm btn-primary" href="exp-13.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>IV. Application development using proteus/equivalent software</h2><span class="mono">Experiments 14–15</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 14</span>Familiarization of firmware-based application with proteus/equivalent software</div>
+          <a class="btn btn-sm btn-primary" href="exp-14.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 15</span>Perform experiments given in 10 and 11 above using proteus</div>
+          <a class="btn btn-sm btn-primary" href="exp-15.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>V. Dumping/Burning into Microcontroller</h2><span class="mono">Experiment 16</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 16</span>Perform burning/loading of .HEX file of experiments given in 10and 11 above into flash memory for 89C51 and test it in development kit.</div>
+          <a class="btn btn-sm btn-primary" href="exp-16.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Microcontroller and Interfacing Lab — Diploma ECE (SBTET Andhra Pradesh). Works offline with zero external dependencies.
+  </footer>
+</body>
+</html>

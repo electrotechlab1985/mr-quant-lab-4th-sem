@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mr. Quant — The Lab Assistant | Interactive Engineering Laboratory</title>
+  <meta name="description" content="Mr. Quant is an independently developed interactive engineering laboratory platform created by Khizar Shaik, featuring 60 ECE experiments and live in-browser simulators." />
+  <meta name="author" content="Khizar Shaik" />
+  <meta name="theme-color" content="#080F1E" />
+  <meta property="og:title" content="Mr. Quant — The Lab Assistant" />
+  <meta property="og:description" content="Interactive Electronics and Communication Engineering Laboratory platform by Khizar Shaik." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/icons/mr-quant.svg" />
+  <link rel="apple-touch-icon" href="/icons/mr-quant.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('mr_quant_prefs');
+        var theme = raw ? JSON.parse(raw).theme : null;
+        if (!theme) {
+          theme = 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="root">
+    <div style="min-height:100vh;display:grid;place-items:center;background:#080F1E;color:#F1F5FC;font-family:system-ui,-apple-system,sans-serif;">
+      <div style="text-align:center;">
+        <div style="font-weight:700;letter-spacing:0.08em;font-size:1.1rem;">MR. QUANT</div>
+        <div style="font-size:0.72rem;letter-spacing:0.16em;color:#35C9E8;margin-top:0.25rem;">LOADING WORKSTATION...</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

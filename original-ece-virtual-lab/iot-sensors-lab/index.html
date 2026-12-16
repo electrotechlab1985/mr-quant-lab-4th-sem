@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT and Sensors Lab — Diploma ECE Virtual Lab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .exp-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.65rem; }
+    .exp-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; padding: 0.75rem 0.9rem; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--bg-subtle); }
+    .exp-row:hover { border-color: var(--accent); background: #f4faf5; }
+    .exp-meta { flex: 1 1 320px; }
+    .exp-num { font-family: var(--font-mono); font-weight: 700; color: var(--accent-strong); margin-right: 0.4rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">ECE Lab <span class="brand-tag">SBTET AP</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Subjects</a>
+        <a href="../electronic-circuits-lab/index.html">Electronic Circuits</a>
+        <a href="../microcontroller-interfacing-lab/index.html">8051 MCU</a>
+        <a href="index.html" aria-current="page"><strong>IoT &amp; Sensors</strong></a>
+        <a href="../verilog-hdl-lab/index.html">Verilog HDL</a>
+        <a href="../tests.html">Self-Test</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb"><a href="../index.html">Subjects</a> / IoT and Sensors Lab</div>
+    <h1>IoT and Sensors Lab</h1>
+    <p>Complete 13-experiment SBTET Andhra Pradesh Diploma ECE syllabus for ESP8266 (NodeMCU), Arduino IDE, Blynk IoT, sensors (DHT11, HC-SR04, Soil Moisture), actuators (LED, opto-isolated Relay, SG90 Servo, Fan), and local HTTP Web Server. Interactive panels are local browser simulations and do not connect to the real Blynk cloud.</p>
+
+    <section class="card">
+      <div class="card-header"><h2>I. Familiarization with ESP8266 board (or equivalent board)</h2><span class="mono">Experiments 1–3</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 01</span>Familiarize with ESP8266 board (NodeMCU)</div>
+          <a class="btn btn-sm btn-primary" href="exp-01.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 02</span>Familiarize with Arduino IDE (or equivalent software)</div>
+          <a class="btn btn-sm btn-primary" href="exp-02.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 03</span>Familiarize with Blynk IoT (or equivalent software)</div>
+          <a class="btn btn-sm btn-primary" href="exp-03.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>II. Basic interfacing programming using ESP8266 and Blynk IoT</h2><span class="mono">Experiments 4–10</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 04</span>Interface LED with ESP8266 and control it through mobile using Blynk IoT app</div>
+          <a class="btn btn-sm btn-primary" href="exp-04.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 05</span>Interface DHT11 sensor with ESP8266 and display temperature in Blynk IoT app</div>
+          <a class="btn btn-sm btn-primary" href="exp-05.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 06</span>Interface DHT11 sensor with ESP8266 and display humidity in Blynk IoT app</div>
+          <a class="btn btn-sm btn-primary" href="exp-06.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 07</span>Interface AC load with ESP8266 and control it through Blynk IoT app</div>
+          <a class="btn btn-sm btn-primary" href="exp-07.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 08</span>Interface ultrasonic sensor with ESP8266 to measure the distance from the target and display it in Blynk IoT app</div>
+          <a class="btn btn-sm btn-primary" href="exp-08.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 09</span>Interface soil moisture sensor with ESP8266 to measure the percentage of soil moisture and display it in Blynk IoT app</div>
+          <a class="btn btn-sm btn-primary" href="exp-09.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 10</span>Interface servo motor with ESP8266 and rotate it (0 to 180 degrees)</div>
+          <a class="btn btn-sm btn-primary" href="exp-10.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>III. Application development using ESP8266 and Blynk IoT</h2><span class="mono">Experiments 11–13</span></div>
+      <ul class="exp-list">
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 11</span>Interface temperature sensor with ESP8266 and turn on the fan when temperature exceeds the threshold level, and observe the status of temperature and fan through IoT</div>
+          <a class="btn btn-sm btn-primary" href="exp-11.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 12</span>Build a web server on ESP8266 to control LED</div>
+          <a class="btn btn-sm btn-primary" href="exp-12.html">Open lab &rarr;</a>
+        </li>
+        <li class="exp-row">
+          <div class="exp-meta"><span class="exp-num">Exp 13</span>Build any small prototype by using any three sensors mentioned above and Blynk IoT</div>
+          <a class="btn btn-sm btn-primary" href="exp-13.html">Open lab &rarr;</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    IoT and Sensors Lab — Diploma ECE (SBTET Andhra Pradesh). Works offline with zero external dependencies.
+  </footer>
+</body>
+</html>

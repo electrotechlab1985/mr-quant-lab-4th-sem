@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build & typecheck caches
+dist/
+*.tsbuildinfo
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# Local environment secrets (never commit API keys or keystores)
+.env
+.env.local
+.env.*.local
+*.jks
+*.keystore
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db

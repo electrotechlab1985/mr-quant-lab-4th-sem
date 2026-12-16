@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diploma ECE Virtual Lab — SBTET Andhra Pradesh</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .subject-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .subject-card.soon {
+      opacity: 0.78;
+      border-style: dashed;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">ECE Lab <span class="brand-tag">SBTET AP</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page"><strong>Subjects</strong></a>
+        <a href="electronic-circuits-lab/index.html">Electronic Circuits</a>
+        <a href="microcontroller-interfacing-lab/index.html">8051 MCU</a>
+        <a href="iot-sensors-lab/index.html">IoT &amp; Sensors</a>
+        <a href="verilog-hdl-lab/index.html">Verilog HDL</a>
+        <a href="tests.html">Self-Test</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="card">
+      <h1>Diploma ECE Virtual Lab</h1>
+      <p>A free, offline-ready electronics laboratory companion designed for SBTET Andhra Pradesh Diploma ECE students. Four complete laboratory subjects (60 syllabus experiments) are live with exact pinouts, step-by-step tutorials, print-ready lab record tables, viva questions, and real in-browser simulations: dual-trace CRO circuit solver, 8051 CPU/RAM interpreter, NodeMCU ESP8266 &amp; sensor simulator, and 4-state Verilog-2001 simulator with logic-analyzer waveform viewer.</p>
+      <div class="btn-group" style="margin-top:0.75rem;">
+        <a class="btn btn-primary" href="electronic-circuits-lab/index.html">Electronic Circuits (16)</a>
+        <a class="btn btn-primary" href="microcontroller-interfacing-lab/index.html">8051 MCU (16)</a>
+        <a class="btn btn-primary" href="iot-sensors-lab/index.html">IoT &amp; Sensors (13)</a>
+        <a class="btn btn-primary" href="verilog-hdl-lab/index.html">Verilog HDL (15)</a>
+        <a class="btn" href="tests.html">Run Engine Self-Test Suite</a>
+      </div>
+    </section>
+
+    <h2>Laboratory subjects</h2>
+    <div class="subject-grid">
+      <article class="subject-card">
+        <div>
+          <span class="badge badge-pass" style="margin-bottom:0.4rem;">Live &bull; 16 Experiments</span>
+          <h3>Electronic Circuits Lab</h3>
+          <p style="font-size:0.92rem;color:var(--ink-muted);">Wave shaping (clippers &amp; clampers), IC 741 op-amp amplifiers, multivibrators, Schmitt trigger, RC &amp; Wien bridge oscillators, IC 555 timer, CD4017 8-LED sequencer, and PSpice transient simulations.</p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="electronic-circuits-lab/index.html">Open subject &rarr;</a>
+        </div>
+      </article>
+
+      <article class="subject-card">
+        <div>
+          <span class="badge badge-pass" style="margin-bottom:0.4rem;">Live &bull; 16 Experiments</span>
+          <h3>Microcontroller and Interfacing Lab</h3>
+          <p style="font-size:0.92rem;color:var(--ink-muted);">8051 kit &amp; Keil µVision familiarization, ALP block move/exchange, 8-bit &amp; 16-bit arithmetic, largest/smallest, 2's complement, Embedded C LED/switch, 7-segment &amp; DC motor interfacing, Proteus simulation, and AT89C51 .HEX burning.</p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="microcontroller-interfacing-lab/index.html">Open subject &rarr;</a>
+        </div>
+      </article>
+
+      <article class="subject-card">
+        <div>
+          <span class="badge badge-pass" style="margin-bottom:0.4rem;">Live &bull; 13 Experiments</span>
+          <h3>IoT and Sensors Lab</h3>
+          <p style="font-size:0.92rem;color:var(--ink-muted);">NodeMCU ESP8266, Arduino IDE, Blynk IoT, LED &amp; opto-isolated AC relay control, DHT11 temperature &amp; humidity, HC-SR04 ultrasonic ranging, soil moisture calibration, SG90 servo, hysteretic smart fan, local HTTP web server, and 3-sensor prototype.</p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="iot-sensors-lab/index.html">Open subject &rarr;</a>
+        </div>
+      </article>
+
+      <article class="subject-card">
+        <div>
+          <span class="badge badge-pass" style="margin-bottom:0.4rem;">Live &bull; 15 Experiments</span>
+          <h3>Digital Logic Design through Verilog HDL Lab</h3>
+          <p style="font-size:0.92rem;color:var(--ink-muted);">Xilinx ISE / Vivado style Verilog-2001 lab: basic gates, adders &amp; subtractors, 4-bit parallel adder, MUX/DEMUX, decoders, priority encoders, comparators, 4-bit ALU, JK/SR/D/T flip-flops, SISO/SIPO/PISO/PIPO shift registers, and BCD/decimal counters.</p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="verilog-hdl-lab/index.html">Open subject &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Diploma ECE Virtual Lab (SBTET Andhra Pradesh) — 4 live subjects, 60 experiments. Plain HTML/CSS/JS static site; works offline and on low-end phones.
+  </footer>
+</body>
+</html>

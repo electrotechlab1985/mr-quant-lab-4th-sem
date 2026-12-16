@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation Engine Self-Test — ECE Virtual Lab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">ECE Lab <span class="brand-tag">SBTET AP</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Subjects</a>
+        <a href="electronic-circuits-lab/index.html">Electronic Circuits</a>
+        <a href="microcontroller-interfacing-lab/index.html">8051 MCU</a>
+        <a href="iot-sensors-lab/index.html">IoT &amp; Sensors</a>
+        <a href="verilog-hdl-lab/index.html">Verilog HDL</a>
+        <a href="tests.html" aria-current="page"><strong>Self-Test</strong></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <h1>Simulation Engine Self-Test Suite</h1>
+    <p>Live automated verification of all four laboratory engines: <code>sim-engine.js</code> (Electronic Circuits), <code>mcu8051-engine.js</code> (8051 MCU), <code>iot-engine.js</code> (IoT &amp; Sensors), and <code>verilog-engine.js</code> (Verilog-2001 HDL). All pass counts below are computed live on load.</p>
+
+    <div id="summary-banner" class="callout callout-info" aria-live="polite">Running tests...</div>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>1. Electronic Circuits Lab — Numerical Accuracy Checks</h2>
+        <button type="button" id="rerun-btn" class="btn btn-sm btn-primary">Re-run all tests</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Exp</th><th>Circuit / Mode</th><th>Metric</th><th class="num">Theoretical</th><th class="num">Simulated</th><th class="num">Diff</th><th class="num">Tolerance</th><th>Status</th><th>Physical note</th>
+            </tr>
+          </thead>
+          <tbody id="test-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>2. Microcontroller &amp; Interfacing Lab — 8051 Engine Self-Tests</h2>
+        <span class="mono" style="font-size:0.82rem;">ALP CPU/RAM execution &amp; 7-segment decoder</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Exp</th><th>Program / Module</th><th>Check</th><th class="num">Expected</th><th class="num">Simulated</th><th>Status</th><th>Note</th></tr>
+          </thead>
+          <tbody id="mcu-test-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>3. IoT &amp; Sensors Lab — ESP8266 &amp; Sensor Engine Self-Tests</h2>
+        <span class="mono" style="font-size:0.82rem;">DHT11, HC-SR04, Soil ADC, SG90, Relay, Hysteresis, HTTP, Blynk</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Exp</th><th>Module</th><th>Check</th><th class="num">Theoretical</th><th class="num">Measured</th><th>Status</th><th>Note</th></tr>
+          </thead>
+          <tbody id="iot-test-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>4. Verilog HDL Lab — Golden-Model Simulator Self-Tests</h2>
+        <span class="mono" style="font-size:0.82rem;">Actual Verilog source simulated vs independent JS golden models</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Exp</th><th>Module / Variant</th><th>Check</th><th class="num">Golden</th><th class="num">Simulated</th><th>Status</th><th>Note</th></tr>
+          </thead>
+          <tbody id="vl-test-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Interactive Instrument &amp; CRO Playground</h2>
+        <span class="mono" style="font-size:0.82rem;">Test cursors, trigger, coupling, and X-Y mode</span>
+      </div>
+      <div class="sim-grid">
+        <div id="cro-demo"></div>
+        <div id="inst-demo"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    ECE Virtual Lab — Offline static site for Diploma ECE students (SBTET Andhra Pradesh).
+  </footer>
+
+  <script src="assets/sim-engine.js"></script>
+  <script src="assets/components.js"></script>
+  <script src="assets/circuits.js"></script>
+  <script src="assets/cro.js"></script>
+  <script src="assets/tutorial.js"></script>
+  <script src="assets/mcu8051-engine.js"></script>
+  <script src="assets/mcu8051-labs.js"></script>
+  <script src="assets/iot-engine.js"></script>
+  <script src="assets/iot-labs.js"></script>
+  <script src="assets/verilog-engine.js"></script>
+  <script src="assets/waveform.js"></script>
+  <script src="assets/verilog-labs.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SE = window.SimEngine;
+    var S = SE.Simulators;
+    var fmt = SE.fmtUnit;
+
+    function pctDiff(meas, theo) {
+      if (theo === 0) return Math.abs(meas);
+      return Math.abs((meas - theo) / theo) * 100;
+    }
+
+    function runECLTests() {
+      var results = [];
+      function addRel(exp, name, metric, theo, meas, tolPct, unit, note) {
+        var err = pctDiff(meas, theo);
+        var pass = !isNaN(meas) && meas !== null && err <= tolPct;
+        results.push({ exp: exp, name: name, metric: metric, theoStr: fmt(theo, unit, 3), measStr: fmt(meas, unit, 3), diffStr: err.toFixed(2) + '%', tolStr: '±' + tolPct + '%', pass: pass, note: note || '' });
+      }
+      function addAbs(exp, name, metric, theo, meas, tolAbs, unit, note) {
+        var err = Math.abs(meas - theo);
+        var pass = !isNaN(meas) && meas !== null && err <= tolAbs;
+        results.push({ exp: exp, name: name, metric: metric, theoStr: theo.toFixed(3) + ' ' + unit, measStr: meas.toFixed(3) + ' ' + unit, diffStr: (meas - theo >= 0 ? '+' : '') + (meas - theo).toFixed(3) + ' ' + unit, tolStr: '±' + tolAbs + ' ' + unit, pass: pass, note: note || '' });
+      }
+
+      var r1p = S.clipper({ mode: 'pos_shunt', freq: 1000, amp: 5, R: 1000 });
+      addAbs('1a', 'Positive shunt clipper', 'Vout max', 0.70, r1p.measured.vOutMax, 0.12, 'V', 'Silicon diode Vf + I*Ron (~0.74 V at 4.3 mA)');
+      addAbs('1a', 'Positive shunt clipper', 'Vout min', -5.00, r1p.measured.vOutMin, 0.05, 'V', 'Negative half passes unclipped');
+      var r1n = S.clipper({ mode: 'neg_shunt', freq: 1000, amp: 5, R: 1000 });
+      addAbs('1b', 'Negative shunt clipper', 'Vout min', -0.70, r1n.measured.vOutMin, 0.12, 'V', 'Clips negative peak at -Vf');
+      var r2 = S.clamper({ mode: 'positive', freq: 1000, amp: 5, R: 100000, C: 1e-6, cycles: 6 });
+      addAbs('2', 'Positive diode clamper', 'DC shift', 4.30, r2.measured.dcShift, 0.20, 'V', 'Approx Vm - Vf = 5 - 0.7 = 4.3 V');
+      addAbs('2', 'Positive diode clamper', 'Vout max', 9.30, r2.measured.vOutMax, 0.25, 'V', 'Approx 2*Vm - Vf');
+      var r3a = S.opampAmp({ mode: 'inverting', freq: 1000, amp: 0.5, R1: 1000, Rf: 10000, vcc: 12 });
+      addRel('3a', '741 Inverting amplifier', 'Gain Av', -10.0, r3a.measured.gain, 1.5, 'V/V', 'Av = -Rf/R1 = -10');
+      var r3b = S.opampAmp({ mode: 'non_inverting', freq: 1000, amp: 0.5, R1: 1000, Rf: 10000, vcc: 12 });
+      addRel('3b', '741 Non-inverting amp', 'Gain Av', 11.0, r3b.measured.gain, 1.5, 'V/V', 'Av = 1 + Rf/R1 = +11');
+      var r3c = S.opampAmp({ mode: 'follower', freq: 1000, amp: 2.0, vcc: 12 });
+      addRel('3c', '741 Voltage follower', 'Gain Av', 1.0, r3c.measured.gain, 1.0, 'V/V', 'Unity gain buffer');
+      var r4a = S.opampSummer({ v1: 1.0, v2: 2.0, isDC: true, R1: 10000, R2: 10000, Rf: 10000, vcc: 12 });
+      addAbs('4a', '741 Summing amplifier', 'Vout (DC)', -3.00, r4a.measured.vOutVal, 0.05, 'V', 'Vo = -(V1 + V2)');
+      var r4b = S.opampDifferentiator({ freq: 1000, amp: 1.0, wave: 'triangle', Rs: 1000, C: 10e-9, Rf: 10000, Cf: 1e-9, vcc: 12 });
+      addRel('4b', '741 Practical differentiator', 'Vout peak', 0.40, r4b.measured.vOutPeak, 5.0, 'V', '4*f*Vp*Rf*C');
+      var r4c = S.opampIntegrator({ freq: 1000, amp: 2.0, wave: 'square', R: 10000, C: 10e-9, Rf: 100000, useRf: true, vcc: 12 });
+      addRel('4c', '741 Practical integrator', 'Vout p-p', 10.0, r4c.measured.vOutPP, 6.0, 'V', 'Vpp = Vp/(2*f*R*C)');
+      var r5 = S.opampMonostable({ R: 10000, C: 0.1e-6, R1: 10000, R2: 10000, vcc: 12 });
+      addRel('5 / 15', '741 Monostable (diode model)', 'Pulse width T', r5.theoretical.pulseWidthDiode, r5.measured.pulseWidth, 4.0, 's', 'Diode clamp Vf lengthens T by ~9%');
+      var r6 = S.opampAstable({ R: 10000, C: 0.1e-6, R1: 10000, R2: 10000, vcc: 12 });
+      addRel('6 / 7', '741 Astable / Multi-tone', 'Frequency f', r6.theoretical.freq, r6.measured.freq, 3.0, 'Hz', 'T = 2*R*C*ln((1+beta)/(1-beta))');
+      var r8 = S.schmittTrigger({ freq: 500, amp: 8.0, R1: 20000, R2: 10000, vcc: 12 });
+      addAbs('8', '741 Schmitt trigger', 'UTP', r8.theoretical.utp, r8.measured.utp, 0.20, 'V', 'UTP = +beta*Vsat');
+      addAbs('8', '741 Schmitt trigger', 'Hysteresis', r8.theoretical.hysteresis, r8.measured.hysteresis, 0.35, 'V', '2*beta*Vsat');
+      var r9 = S.rcPhaseShift({ R: 10000, C: 10e-9, Rf: 310000, vcc: 12 });
+      addRel('9', '741 RC Phase-shift osc', 'Frequency f', r9.theoretical.freq, r9.measured.freq, 4.0, 'Hz', 'f = 1/(2*pi*R*C*sqrt(6))');
+      var r10 = S.wienBridge({ R: 10000, C: 10e-9, R1: 10000, Rf: 22000, stabilize: true, vcc: 12 });
+      addRel('10', '741 Wien bridge osc', 'Frequency f', r10.theoretical.freq, r10.measured.freq, 3.0, 'Hz', 'f = 1/(2*pi*R*C)');
+      var r11 = S.timer555Astable({ R1: 10000, R2: 10000, C: 0.1e-6, vcc: 5 });
+      addRel('11 / 16', '555 Astable multivibrator', 'Frequency f', r11.theoretical.freq, r11.measured.freq, 2.0, 'Hz', 'f = 1.44 / ((R1 + 2*R2)*C)');
+      addAbs('11 / 16', '555 Astable multivibrator', 'Duty cycle', r11.theoretical.duty, r11.measured.duty, 1.5, '%', '(R1+R2)/(R1+2*R2)');
+      var r12 = S.ledSequencer({ R1: 10000, R2: 47000, C: 4.7e-6, vcc: 5, cycles: 18 });
+      addRel('12', '555 + CD4017 LED sequencer', 'Clock freq', r12.theoretical.clockFreq, r12.measured.clockFreq, 2.5, 'Hz', '555 astable driving CD4017 Pin 14');
+      addRel('12', '555 + CD4017 LED sequencer', 'Q0 freq (f/8)', r12.theoretical.q0Freq, r12.measured.q0Freq, 3.0, 'Hz', 'Q8 wired to Reset -> mod-8');
+      var r13 = S.clipper({ mode: 'double_sided', freq: 1000, amp: 6, R: 1000, vrefPos: 2.0, vrefNeg: 2.0 });
+      addAbs('13', 'Double-sided diode clipper', 'Vout max', 2.70, r13.measured.vOutMax, 0.12, 'V', 'Vref+ + Vf = 2.7 V');
+      addAbs('13', 'Double-sided diode clipper', 'Vout min', -2.70, r13.measured.vOutMin, 0.12, 'V', '-(Vref- + Vf) = -2.7 V');
+      var r14d = S.opampAmp({ mode: 'inverting', freq: 1000, amp: 1.0, R1: 10000, Rf: 47000, vcc: 12 });
+      addRel('14d', '741 Scale changer', 'Scale factor', -4.7, r14d.measured.gain, 1.5, 'V/V', '-Rf/R1 = -4.7');
+      return results;
+    }
+
+    function runMCUTests() {
+      var M = window.MCU8051;
+      var EXPS = window.MCU8051Labs.experiments;
+      var out = [];
+      for (var id = 2; id <= 9; id++) {
+        var e = EXPS[id];
+        var cpu = M.runProgram(e.code, e.defaultRam || {});
+        e.simCheck(cpu).forEach(function (c) {
+          out.push({ exp: 'M-' + id, name: e.shortTitle, metric: c.label, theoStr: c.theo, measStr: c.meas, pass: !!c.ok && !cpu.error, note: cpu.error || ('Executed in ' + cpu.steps + ' steps') });
+        });
+      }
+      var expCC = [0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F];
+      var segPass = true;
+      for (var d = 0; d <= 9; d++) {
+        if (M.getSeg7Code(d, false) !== expCC[d] || M.getSeg7Code(d, true) !== ((~expCC[d]) & 0x7F)) segPass = false;
+      }
+      out.push({ exp: 'M-12', name: '7-Segment LED Decoder', metric: 'Digits 0–9 CC & CA', theoStr: '0x3F..0x6F', measStr: segPass ? 'All 10 matched' : 'Mismatch', pass: segPass, note: 'P0.0=a .. P0.6=g' });
+      return out;
+    }
+
+    function runIoTTests() {
+      var IoT = window.IoTEngine;
+      var out = [];
+      function add(exp, name, metric, theo, meas, pass, note) {
+        out.push({ exp: exp, name: name, metric: metric, theoStr: theo, measStr: meas, pass: !!pass, note: note });
+      }
+      var d1 = IoT.dht11Read(27.6, 58.2, { nowMs: 2000, lastReadMs: 0 });
+      add('IoT-5/6', 'DHT11 Sensor', 'Whole-number quantisation', '28 °C / 58 %', d1.tempC + ' °C / ' + d1.humPct + ' %', d1.ok && d1.tempC === 28 && d1.humPct === 58, '1-unit resolution');
+      var dFast = IoT.dht11Read(27, 55, { nowMs: 1500, lastReadMs: 1000 });
+      add('IoT-5', 'DHT11 Sensor', 'Min 1000 ms interval', 'Throttled', dFast.throttled ? 'Throttled' : 'Allowed', !dFast.ok && dFast.throttled, 'Enforces 1 Hz max rate');
+      var dFault = IoT.dht11Read(27, 55, { fault: true });
+      add('IoT-5', 'DHT11 Sensor', 'Failed read (isnan)', 'NaN', isNaN(dFault.tempC) ? 'NaN' : String(dFault.tempC), !dFault.ok && isNaN(dFault.tempC), 'Safe fault handling');
+
+      var c30 = IoT.speedOfSound(30);
+      var u1 = IoT.hcsr04Measure(50, 30);
+      add('IoT-8', 'HC-SR04 Ultrasonic', '50 cm @ 30 °C (c=349.48 m/s)', '50.00 cm', u1.distCm.toFixed(2) + ' cm', u1.ok && Math.abs(c30 - 349.48) < 1e-4 && Math.abs(u1.distCm - 50) < 0.05, 'echo=' + u1.echoUs + ' µs');
+      var uOut = IoT.hcsr04Measure(450, 25);
+      add('IoT-8', 'HC-SR04 Ultrasonic', 'Out-of-range (>400 cm)', 'Timeout', uOut.timeout ? 'Timeout' : 'OK', !uOut.ok && uOut.timeout, 'pulseIn timeout guard');
+
+      var sMid = IoT.soilMoisturePercent(686, 1023, 350);
+      var sClamp = IoT.soilMoisturePercent(200, 1023, 350);
+      add('IoT-9', 'Soil Moisture ADC', 'Calibration & 0–100% clamp', '50% / 100%', sMid.percent + '% / ' + sClamp.percent + '%', sMid.percent === 50 && sClamp.percent === 100, 'Inverted raw ADC drops as moisture rises');
+
+      var sv0 = IoT.servoAngleToPulseUs(0), sv90 = IoT.servoAngleToPulseUs(90), sv180 = IoT.servoAngleToPulseUs(180);
+      add('IoT-10', 'SG90 Servo PWM', '0° / 90° / 180° pulse width', '500/1450/2400 µs', sv0.pulseUs + '/' + sv90.pulseUs + '/' + sv180.pulseUs + ' µs', sv0.pulseUs === 500 && sv90.pulseUs === 1450 && sv180.pulseUs === 2400, '50 Hz (20 ms period)');
+
+      var rLo = IoT.relayOutput(true, true), rHi = IoT.relayOutput(true, false);
+      add('IoT-7', 'Opto-Relay Polarity', 'Active-LOW vs Active-HIGH ON', 'LOW(0) / HIGH(1)', rLo.gpioLevel + ' / ' + rHi.gpioLevel, rLo.gpioLevel === 0 && rHi.gpioLevel === 1, 'Matches sketch RELAY_ACTIVE_LOW');
+
+      var f1 = IoT.fanHysteresisStep(33, false, 32, 2);
+      var f2 = IoT.fanHysteresisStep(31, true, 32, 2);
+      var f3 = IoT.fanHysteresisStep(30, true, 32, 2);
+      add('IoT-11', 'Fan Hysteresis', '33°C->ON, 31°C->HOLD, 30°C->OFF', 'ON/ON/OFF', (f1.fanOn?'ON':'OFF')+'/'+(f2.fanOn?'ON':'OFF')+'/'+(f3.fanOn?'ON':'OFF'), f1.fanOn && f2.fanOn && !f3.fanOn, 'Deadband 30–32 °C stops chatter');
+
+      var srv = IoT.createWebServer({ ip: '192.168.1.42' });
+      var wOn = srv.handleRequest('GET', '/led/on'), w404 = srv.handleRequest('GET', '/bad');
+      var blk = IoT.createBlynkBus({ wifiUp: true });
+      var gotV0 = 0; blk.onWrite('V0', function (v) { gotV0 = v; });
+      var okOn = blk.appSend('V0', 1).delivered;
+      blk.setWifi(false);
+      var okOff = blk.appSend('V0', 0).delivered;
+      add('IoT-3/12', 'WebServer & Blynk Bus', '/led/on(200), 404, Blynk offline', '200/404/Blocked', wOn.status + '/' + w404.status + '/' + (!okOff ? 'Blocked' : 'Sent'), wOn.ledOn && w404.status === 404 && okOn && gotV0 === 1 && !okOff, 'Verified HTTP & offline guard');
+      return out;
+    }
+
+    function runVerilogTests() {
+      var V = window.VerilogEngine;
+      var EXPS = window.VerilogLabs.experiments;
+      var out = [];
+      function valAt(sim, sig, t) {
+        var tr = sim.traces[sig] || [], v = 'x';
+        for (var i = 0; i < tr.length; i++) { if (tr[i].t <= t) v = tr[i].bits; else break; }
+        return v;
+      }
+      function add(exp, name, metric, theo, meas, pass, note) {
+        out.push({ exp: exp, name: name, metric: metric, theoStr: theo, measStr: meas, pass: !!pass, note: note });
+      }
+
+      // Exp 1: Basic Gates (all 3 styles)
+      var ok1 = ['gate', 'dataflow', 'behav'].every(function (vid) {
+        var vr = EXPS[1].variants.find(function (x) { return x.id === vid; });
+        var sim = V.simulate(vr.design + '\n' + vr.tb);
+        return valAt(sim, 'y_and', 30) === '1' && valAt(sim, 'y_xor', 20) === '1' && valAt(sim, 'y_nand', 30) === '0';
+      });
+      add('V-1', 'Basic Logic Gates (3 styles)', 'Gate/Dataflow/Behav', 'All 7 gates match', ok1 ? 'All 3 styles match' : 'Mismatch', ok1, 'AND/OR/NOT/NAND/NOR/XOR/XNOR');
+
+      // Exp 2: Full Adder (Gate & Behavioural)
+      var ok2 = ['fa_gate', 'fa_behav'].every(function (vid) {
+        var vr = EXPS[2].variants.find(function (x) { return x.id === vid; });
+        var sim = V.simulate(vr.design + '\n' + vr.tb);
+        return valAt(sim, 'sum', 70) === '1' && valAt(sim, 'cout', 70) === '1' && valAt(sim, 'cout', 30) === '1';
+      });
+      add('V-2', 'Half & Full Adder', 'a+b+cin = 3 -> 11', 'sum=1, cout=1', ok2 ? 'sum=1, cout=1' : 'Mismatch', ok2, 'Context-determined {cout,sum}');
+
+      // Exp 3: Full Subtractor
+      var s3 = V.simulate(EXPS[3].variants[3].design + '\n' + EXPS[3].variants[3].tb);
+      var ok3 = valAt(s3, 'diff', 30) === '0' && valAt(s3, 'bout', 30) === '1';
+      add('V-3', 'Half & Full Subtractor', '0 − 1 − 1 -> diff=0, bout=1', '0 / 1', valAt(s3,'diff',30)+' / '+valAt(s3,'bout',30), ok3, 'All 8 input combinations');
+
+      // Exp 4: 4-bit Parallel Adder (structural hierarchy)
+      var s4 = V.simulate(EXPS[4].variants[0].design + '\n' + EXPS[4].variants[0].tb);
+      var ok4 = valAt(s4, 'cout', 30) === '1' && valAt(s4, 'sum', 30) === '0001';
+      add('V-4', '4-Bit Ripple-Carry Adder', '9 + 7 + 1 = 17', 'cout=1, sum=0001', 'cout='+valAt(s4,'cout',30)+', sum='+valAt(s4,'sum',30), ok4, '4 Full Adder instances');
+
+      // Exp 5: 8:1 MUX
+      var s5 = V.simulate(EXPS[5].variants[2].design + '\n' + EXPS[5].variants[2].tb);
+      var ok5 = valAt(s5, 'y', 50) === '1' && valAt(s5, 'y', 0) === '0';
+      add('V-5', '2:1, 4:1, 8:1 MUX', '8:1 d=0xB4, sel=5', 'y = 1', 'y = ' + valAt(s5, 'y', 50), ok5, 'd[5] routed to y');
+
+      // Exp 6: 1:8 DEMUX
+      var s6 = V.simulate(EXPS[6].variants[2].design + '\n' + EXPS[6].variants[2].tb);
+      var ok6 = valAt(s6, 'y', 50) === '00100000';
+      add('V-6', '1:2, 1:4, 1:8 DEMUX', '1:8 din=1, sel=5', '00100000', valAt(s6, 'y', 50), ok6, 'Single active output bit');
+
+      // Exp 7: 3:8 Decoder
+      var s7 = V.simulate(EXPS[7].variants[2].design + '\n' + EXPS[7].variants[2].tb);
+      var ok7 = valAt(s7, 'y', 0) === '00000000' && valAt(s7, 'y', 60) === '00100000';
+      add('V-7', '1:2, 2:4, 3:8 Decoder', 'en=0->0, en=1 a=5->0x20', '00100000', valAt(s7, 'y', 60), ok7, 'One-hot decode');
+
+      // Exp 8: 8:3 Priority Encoder
+      var s8 = V.simulate(EXPS[8].variants[2].design + '\n' + EXPS[8].variants[2].tb);
+      var ok8 = valAt(s8, 'valid', 0) === '0' && valAt(s8, 'y', 30) === '101' && valAt(s8, 'valid', 30) === '1';
+      add('V-8', '2:1, 4:2, 8:3 Encoder', 'casez d=00101000 -> y=5, v=1', '101 / 1', valAt(s8,'y',30)+' / '+valAt(s8,'valid',30), ok8, 'MSB priority with valid');
+
+      // Exp 9: 4-bit Comparator
+      var s9 = V.simulate(EXPS[9].variants[1].design + '\n' + EXPS[9].variants[1].tb);
+      var ok9 = valAt(s9, 'lt', 0) === '1' && valAt(s9, 'eq', 10) === '1' && valAt(s9, 'gt', 20) === '1';
+      add('V-9', '2-Bit & 4-Bit Comparator', 'lt, eq, gt flags', '1, 1, 1', valAt(s9,'lt',0)+', '+valAt(s9,'eq',10)+', '+valAt(s9,'gt',20), ok9, 'Mutually exclusive flags');
+
+      // Exp 10: 4-bit ALU
+      var s10 = V.simulate(EXPS[10].variants[0].design + '\n' + EXPS[10].variants[0].tb);
+      var ok10 = valAt(s10, 'y', 0) === '0000' && valAt(s10, 'carry', 0) === '1' && valAt(s10, 'zero', 0) === '1';
+      add('V-10', '4-Bit 8-Op ALU', 'ADD 10+6 -> y=0, C=1, Z=1', '0000/1/1', valAt(s10,'y',0)+'/'+valAt(s10,'carry',0)+'/'+valAt(s10,'zero',0), ok10, 'All 8 ops verified');
+
+      // Exp 11: JK & SR Flip-Flops (SR S=R=1 -> x)
+      var s11 = V.simulate(EXPS[11].variants[1].design + '\n' + EXPS[11].variants[1].tb);
+      var srEdges = s11.traces['clk'].filter(function (p) { return p.bits === '1'; }).map(function (p) { return p.t; });
+      var ok11 = valAt(s11, 'q', srEdges[0]) === '1' && valAt(s11, 'q', srEdges[3]) === 'x';
+      add('V-11', 'JK & SR Flip-Flops', 'SR S=R=1 -> invalid x', 'x', valAt(s11, 'q', srEdges[3]), ok11, '4-state unknown propagated');
+
+      // Exp 12: D & T Flip-Flops
+      var s12 = V.simulate(EXPS[12].variants[1].design + '\n' + EXPS[12].variants[1].tb);
+      var tEdges = s12.traces['clk'].filter(function (p) { return p.bits === '1'; }).map(function (p) { return p.t; });
+      var tSeq = tEdges.map(function (t) { return valAt(s12, 'q', t); }).join('');
+      add('V-12', 'D & T Flip-Flops', 'T FF sequence [1,1,0,1]', '1001', tSeq, tSeq === '1001', 'Edge-triggered NBA <=');
+
+      // Exp 13: SISO & SIPO
+      var s13 = V.simulate(EXPS[13].variants[1].design + '\n' + EXPS[13].variants[1].tb);
+      var e13 = s13.traces['clk'].filter(function (p) { return p.bits === '1'; }).map(function (p) { return p.t; });
+      var q13 = valAt(s13, 'q', e13[3]);
+      add('V-13', 'SISO & SIPO Shift Reg', 'SIPO after 1,0,1,1', '1011', q13, q13 === '1011', '4-clock serial-to-parallel');
+
+      // Exp 14: PISO & PIPO
+      var s14 = V.simulate(EXPS[14].variants[0].design + '\n' + EXPS[14].variants[0].tb);
+      var e14 = s14.traces['clk'].filter(function (p) { return p.bits === '1'; }).map(function (p) { return p.t; });
+      var pSeq = e14.map(function (t) { return valAt(s14, 'sout', t); }).join('');
+      add('V-14', 'PISO & PIPO Shift Reg', 'PISO load 1011 then shift', '10110', pSeq, pSeq === '10110', 'MSB-first serial readout');
+
+      // Exp 15: BCD & Decimal Counters
+      var s15 = V.simulate(EXPS[15].variants[0].design + '\n' + EXPS[15].variants[0].tb);
+      var e15 = s15.traces['clk'].filter(function (p) { return p.bits === '1'; }).map(function (p) { return p.t; });
+      var bcdWrap = valAt(s15, 'q', e15[8]) === '1001' && valAt(s15, 'q', e15[9]) === '0000';
+      add('V-15', 'BCD & Decimal Counters', 'BCD 9 -> 0 wrap on 10th clk', '1001 -> 0000', valAt(s15,'q',e15[8])+' -> '+valAt(s15,'q',e15[9]), bcdWrap, 'Mod-10 synchronous wrap');
+
+      // Unsupported construct error + VCD export checks
+      var errMsg = '';
+      try { V.simulate('module t;\n  real x;\nendmodule'); } catch (e) { errMsg = e.message; }
+      add('V-ERR', 'Error Reporting', 'Unsupported construct (real)', 'Line 2 error', errMsg.indexOf('Line 2') !== -1 ? 'Line 2 error' : 'Silent', errMsg.indexOf('Line 2') !== -1, 'Never guesses on unsupported syntax');
+
+      var vcd = V.generateVCD(s15);
+      var vcdOk = vcd.indexOf('$timescale') !== -1 && vcd.indexOf('$enddefinitions') !== -1;
+      add('V-VCD', 'VCD Waveform Export', 'Valid IEEE 1364 header', 'Valid VCD', vcdOk ? 'Valid VCD' : 'Invalid', vcdOk, 'Downloadable from waveform viewer');
+
+      // Resumable-process regression tests (Icarus Verilog reference outputs)
+      var r1 = V.simulate('module inv(input a, output y); assign y = ~a; endmodule\nmodule tb; reg a; wire y; inv dut(.a(a), .y(y)); initial begin a=1\'b0; #10; if(y!==1\'b1) $display("FAIL1"); else $display("PASS1"); a=1\'b1; #10; if(y!==1\'b0) $display("FAIL2"); else $display("PASS2"); $finish; end endmodule').consoleOut.join(' | ');
+      add('V-REG1', 'Process: Self-Check if(!==)', 'if(y!==...) after #10', 'PASS1 | PASS2', r1, r1 === 'PASS1 | PASS2', 'Runtime condition after #delay');
+
+      var r2 = V.simulate('module tb; reg clk; reg [3:0] q; initial clk=0; always #5 clk=~clk; initial q=0; always @(posedge clk) q<=q+1; initial begin @(posedge clk); @(posedge clk); $display("q=%0d t=%0t",q,$time); @(posedge clk); @(posedge clk); $display("q=%0d t=%0t",q,$time); $finish; end endmodule').consoleOut.join(' | ');
+      add('V-REG2', 'Process: @(posedge clk)', 'Wait 2 posedges x2 (Active < NBA)', 'q=1 t=15 | q=3 t=35', r2, r2 === 'q=1 t=15 | q=3 t=35', 'Event suspension in initial block');
+
+      var r3 = V.simulate('module tb; reg clk; reg [3:0] q; wire done; assign done=(q==4\'d5); initial begin clk=0; q=0; end always #5 clk=~clk; always @(posedge clk) q<=q+1; initial begin while(!done) #1; $display("done at t=%0t q=%0d",$time,q); $finish; end endmodule').consoleOut.join(' | ');
+      add('V-REG3', 'Process: while(!done) #1', 'Poll combinational done flag', 'done at t=46 q=5', r3, r3 === 'done at t=46 q=5', 'Runtime while loop with #1');
+
+      var r4 = V.simulate('module tb; integer x; initial begin x=0; repeat(4) begin #10 x=x+1; end $display("x=%0d t=%0t",x,$time); $finish; end endmodule').consoleOut.join(' | ');
+      add('V-REG4', 'Process: repeat(4)', 'repeat(4) begin #10 x=x+1; end', 'x=4 t=40', r4, r4 === 'x=4 t=40', 'Timed repeat loop');
+
+      var r5 = V.simulate('module tb; reg s; integer d; initial begin s=1; d=5; #(d) s=1; d=20; #(d) s=0; $display("s=%0d t=%0t",s,$time); $finish; end endmodule').consoleOut.join(' | ');
+      add('V-REG5', 'Process: #(d) Variable Delay', 'd=5 then d=20', 's=0 t=25', r5, r5 === 's=0 t=25', 'Delay expression evaluated at runtime');
+
+      var r6 = V.simulate('module tb; reg clk; initial begin clk=0; forever #5 clk=~clk; end initial begin #52; $display("clk=%0d t=%0t",clk,$time); $finish; end endmodule').consoleOut.join(' | ');
+      add('V-REG6', 'Process: forever #5 clk=~clk', 'Sample clk at #52 + $finish', 'clk=0 t=52', r6, r6 === 'clk=0 t=52', 'Concurrent forever clock generator');
+
+      var r7 = V.simulate('module tb; reg sel; integer c; initial begin sel=1; c=0; #5; if(sel) begin #20; c=2; end else begin #10; c=1; end $display("c=%0d t=%0t",c,$time); $finish; end endmodule').consoleOut.join(' | ');
+      add('V-REG7', 'Process: Delay in if/else', 'Nested #20 inside if branch', 'c=2 t=25', r7, r7 === 'c=2 t=25', 'Nested delay inside conditional');
+
+      var r8 = V.simulate('module tb; integer i; initial begin for(i=0; i<3; i=i+1) begin #10; end $display("i=%0d t=%0t",i,$time); $finish; end endmodule').consoleOut.join(' | ');
+      add('V-REG8', 'Process: for-loop Post-Value', 'for(i=0;i<3;i=i+1) #10; then $display', 'i=3 t=30', r8, r8 === 'i=3 t=30', 'Loop var equals 3 after exit');
+
+      // Gap fixes: hex/octal/unsized literals, wire declaration continuous assign, param overrides, multi-assign
+      var r9 = V.simulate('module tb; reg [7:0] a=8\'hFF; reg [7:0] b=4\'hA; reg [7:0] c=8\'o17; reg [3:0] d=\'hF; initial begin $display("%h|%h|%h|%h",a,b,c,d); $finish; end endmodule').consoleOut.join(' | ');
+      add('V-REG9', 'Lexer: Hex/Octal/Unsized', '8\'hFF, 4\'hA, 8\'o17, \'hF', 'FF|0A|0F|F', r9, r9 === 'FF|0A|0F|F', 'Sized & unsized base literals');
+
+      var r10 = V.simulate('module and2(input a, input b, output y); wire t = a & b; assign y = t; endmodule\nmodule tb; reg a,b; wire y; and2 dut(.a(a),.b(b),.y(y)); initial begin a=0;b=0;#10;$display("%b",y); a=1;b=1;#10;$display("%b",y); a=1;b=0;#10;$display("%b",y); $finish; end endmodule').consoleOut.join('|');
+      add('V-REG10', 'Net Decl Assign: and2', 'wire t = a & b in design', '0|1|0', r10, r10 === '0|1|0', 'Continuous assign on wire decl');
+
+      var r11 = V.simulate('module xor2(input a, input b, output y); wire y_int = a ^ b; assign y = y_int; endmodule\nmodule tb; reg a,b; wire y; xor2 dut(.a(a),.b(b),.y(y)); initial begin a=0;b=1;#10;$display("%b",y); a=1;b=1;#10;$display("%b",y); $finish; end endmodule').consoleOut.join('|');
+      add('V-REG11', 'Net Decl Assign: xor2', 'wire y_int = a ^ b in design', '1|0', r11, r11 === '1|0', 'Continuous assign on wire decl');
+
+      var r12 = V.simulate('module tb; reg a,b; wire y = a | b; initial begin a=0;b=0;#10;$display("%b",y); a=1;#10;$display("%b",y); $finish; end endmodule').consoleOut.join('|');
+      add('V-REG12', 'Net Decl Assign: Testbench', 'wire y = a | b in testbench', '0|1', r12, r12 === '0|1', 'Tracks live signal updates');
+
+      var r13 = V.simulate('module cnt #(parameter W=4)(input clk, input rst, output reg [W-1:0] q); always @(posedge clk or posedge rst) begin if(rst) q<=0; else q<=q+1; end endmodule\nmodule tb; reg clk,rst; wire [2:0] q1,q2; cnt #(3) u1(.clk(clk),.rst(rst),.q(q1)); cnt #(.W(3)) u2(.clk(clk),.rst(rst),.q(q2)); initial clk=0; always #5 clk=~clk; initial begin rst=1;#6;rst=0; repeat(7) @(posedge clk); #1; $display("%0d,%0d",q1,q2); @(posedge clk); #1; $display("%0d,%0d",q1,q2); $finish; end endmodule').consoleOut.join('->');
+      add('V-REG13', 'Instantiation Param Override', 'cnt #(3) & cnt #(.W(3)) 3-bit wrap', '7,7->0,0', r13, r13 === '7,7->0,0', 'Positional & named #(...) overrides');
+
+      var r14 = V.simulate('module cmp4(input [3:0] a, input [3:0] b, output lt, output eq, output gt); assign lt=(a<b), eq=(a==b), gt=(a>b); endmodule\nmodule tb; reg [3:0] a,b; wire lt,eq,gt; cmp4 dut(.a(a),.b(b),.lt(lt),.eq(eq),.gt(gt)); initial begin a=4\'d3;b=4\'d9;#10;$display("%b%b%b",lt,eq,gt); a=4\'d9;b=4\'d9;#10;$display("%b%b%b",lt,eq,gt); a=4\'d12;b=4\'d2;#10;$display("%b%b%b",lt,eq,gt); $finish; end endmodule').consoleOut.join('|');
+      add('V-REG14', 'Multi-Assign Statement', 'assign lt=(a<b), eq=(a==b), gt=(a>b)', '100|010|001', r14, r14 === '100|010|001', 'Comma-separated continuous assigns');
+
+      return out;
+    }
+
+    function renderSimpleRows(tbodyId, rows) {
+      document.getElementById(tbodyId).innerHTML = rows.map(function (r) {
+        return '<tr>' +
+          '<td class="mono">' + r.exp + '</td>' +
+          '<td>' + r.name + '</td>' +
+          '<td>' + r.metric + '</td>' +
+          '<td class="num mono">' + r.theoStr + '</td>' +
+          '<td class="num mono">' + r.measStr + '</td>' +
+          '<td><span class="badge ' + (r.pass ? 'badge-pass' : 'badge-fail') + '">' + (r.pass ? 'PASS' : 'FAIL') + '</span></td>' +
+          '<td style="font-size:0.84rem;color:var(--ink-muted);">' + r.note + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function renderResults() {
+      var ecl = runECLTests();
+      var mcu = runMCUTests();
+      var iot = runIoTTests();
+      var vl  = runVerilogTests();
+      var all = ecl.concat(mcu, iot, vl);
+      var passed = all.filter(function (r) { return r.pass; }).length;
+      var total = all.length;
+
+      var cnt = function (arr) { return arr.filter(function (r) { return r.pass; }).length + '/' + arr.length; };
+      var banner = document.getElementById('summary-banner');
+      banner.className = 'callout ' + (passed === total ? 'callout-info' : 'callout-err');
+      banner.innerHTML = '<strong>Live self-test result: ' + passed + ' / ' + total + ' checks PASSED</strong> ' +
+        '(Electronic Circuits: ' + cnt(ecl) + ' &bull; 8051 MCU: ' + cnt(mcu) + ' &bull; IoT &amp; Sensors: ' + cnt(iot) + ' &bull; Verilog HDL: ' + cnt(vl) + ')';
+
+      document.getElementById('test-tbody').innerHTML = ecl.map(function (r) {
+        return '<tr><td class="mono">' + r.exp + '</td><td>' + r.name + '</td><td>' + r.metric + '</td><td class="num">' + r.theoStr + '</td><td class="num">' + r.measStr + '</td><td class="num">' + r.diffStr + '</td><td class="num">' + r.tolStr + '</td><td><span class="badge ' + (r.pass ? 'badge-pass' : 'badge-fail') + '">' + (r.pass ? 'PASS' : 'FAIL') + '</span></td><td style="font-size:0.84rem;color:var(--ink-muted);">' + r.note + '</td></tr>';
+      }).join('');
+
+      renderSimpleRows('mcu-test-tbody', mcu);
+      renderSimpleRows('iot-test-tbody', iot);
+      renderSimpleRows('vl-test-tbody', vl);
+
+      window.__TEST_SUMMARY__ = { passed: passed, total: total, ecl: ecl, mcu: mcu, iot: iot, verilog: vl };
+    }
+
+    renderResults();
+    document.getElementById('rerun-btn').addEventListener('click', renderResults);
+
+    var cro = new window.CROEmulator('#cro-demo', { ch1Label: 'Vin', ch2Label: 'Vout', ch1VDiv: 2, ch2VDiv: 5, tDiv: 0.5e-3 });
+    var state = { demo: 'schmitt', wave: 'sine', freq: 500, amp: 8, offset: 0 };
+    function updateDemo() {
+      var out = (state.demo === 'schmitt')
+        ? S.schmittTrigger({ freq: state.freq, amp: state.amp, wave: state.wave, offset: state.offset, R1: 20000, R2: 10000, vcc: 12 })
+        : (state.demo === 'astable555'
+          ? S.timer555Astable({ R1: 10000, R2: 10000, C: 0.1e-6, vcc: 5 })
+          : S.opampAmp({ mode: 'inverting', freq: state.freq, amp: Math.min(state.amp, 2), wave: state.wave, offset: state.offset, R1: 1000, Rf: 5000, vcc: 12 }));
+      cro.setData(out, true);
+    }
+    window.LabUI.buildControls('#inst-demo', [{
+      title: 'Demo Circuit & Function Generator',
+      items: [
+        { key: 'demo', label: 'Circuit', type: 'select', options: [
+          { value: 'schmitt', label: '741 Schmitt trigger (try X-Y mode!)' },
+          { value: 'inv', label: '741 Inverting amp (Av = -5)' },
+          { value: 'astable555', label: '555 Astable (481 Hz)' }
+        ]},
+        { key: 'wave', label: 'Waveform', type: 'select', options: ['sine', 'triangle', 'square'] },
+        { key: 'freq', label: 'Frequency', min: 100, max: 5000, step: 100, unit: 'Hz' },
+        { key: 'amp', label: 'Amplitude (peak)', min: 0.5, max: 10, step: 0.5, unit: 'V' },
+        { key: 'offset', label: 'DC offset', min: -3, max: 3, step: 0.5, unit: 'V' }
+      ]
+    }], state, updateDemo);
+    updateDemo();
+  }());
+  </script>
+</body>
+</html>

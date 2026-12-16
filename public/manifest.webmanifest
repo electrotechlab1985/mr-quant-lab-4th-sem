@@ -1,0 +1,19 @@
+{
+  "name": "Mr. Quant — The Lab Assistant",
+  "short_name": "Mr. Quant",
+  "description": "Interactive Electronics and Communication Engineering laboratory platform created by Khizar Shaik.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080F1E",
+  "theme_color": "#080F1E",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icons/mr-quant.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
